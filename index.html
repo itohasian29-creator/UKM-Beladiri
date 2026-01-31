@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UKM Beladiri Politeknik LPP Yogyakarta</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom Font (Inter) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom Utilities for Neobrutalism Shadow */
+        .shadow-neobrutalism {
+            box-shadow: 6px 6px 0px 0px rgba(0,0,0,1);
+        }
+        .shadow-neobrutalism-lg {
+            box-shadow: 8px 8px 0px 0px rgba(0,0,0,1);
+        }
+        .shadow-neobrutalism-white {
+            box-shadow: 6px 6px 0px 0px rgba(200,200,200,1);
+        }
+        
+        /* Animation Utilities */
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        .slide-up {
+            animation: slideUp 0.5s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Hide scrollbar for horizontal table scrolling */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-white text-black min-h-screen flex flex-col selection:bg-black selection:text-white">
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 z-[60] bg-black/95 hidden flex-col items-center justify-center fade-in">
+        <button onclick="toggleMobileMenu()" class="absolute top-6 right-6 text-white p-2">
+            <i data-lucide="x" class="w-8 h-8"></i>
+        </button>
+        <div class="flex flex-col gap-8 text-center">
+            <button onclick="switchTab('beranda')" class="text-3xl font-black text-white hover:text-gray-400 uppercase italic tracking-tighter">Home</button>
+            <button onclick="switchTab('profil')" class="text-3xl font-black text-white hover:text-gray-400 uppercase italic tracking-tighter">Profile</button>
+            <button onclick="switchTab('jadwal')" class="text-3xl font-black text-white hover:text-gray-400 uppercase italic tracking-tighter">Jadwal</button>
+            <button onclick="switchTab('pendaftaran')" class="text-3xl font-black text-white hover:text-gray-400 uppercase italic tracking-tighter">Join Now</button>
+        </div>
+        <div class="absolute bottom-10 text-gray-500 text-xs font-mono">
+            © UKM BELADIRI LPP
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white border-b-4 border-black">
+        <div class="max-w-7xl mx-auto px-4 md:px-6 h-20 md:h-24 flex items-center justify-between">
+            <!-- Logo -->
+            <div class="flex items-center gap-3 md:gap-4 cursor-pointer group" onclick="switchTab('beranda')">
+                <div class="bg-black p-1 md:p-2 text-white transition-transform group-hover:rotate-12">
+    <img src="UKM BELADIRI.jpg" class="w-8 h-8 md:w-10 md:h-10 object-contain">
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-black text-xl md:text-2xl tracking-tighter leading-none">UKM BELADIRI</span>
+                    <span class="text-[8px] md:text-[10px] font-black tracking-[0.3em] uppercase text-gray-500">Politeknik LPP</span>
+                </div>
+            </div>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center gap-10 font-black text-xs uppercase tracking-widest">
+                <button onclick="switchTab('beranda')" class="nav-link underline decoration-4 underline-offset-8" data-target="beranda">Home</button>
+                <button onclick="switchTab('profil')" class="nav-link hover:underline decoration-4 underline-offset-8 text-gray-500 hover:text-black" data-target="profil">Profile</button>
+                <button onclick="switchTab('jadwal')" class="nav-link hover:underline decoration-4 underline-offset-8 text-gray-500 hover:text-black" data-target="jadwal">Training & Events</button>
+                <button onclick="switchTab('pendaftaran')" class="bg-black text-white px-8 py-3 hover:bg-white hover:text-black border-2 border-black transition-all">JOIN US</button>
+            </div>
+
+            <!-- Mobile Toggle -->
+            <button class="md:hidden p-2 text-black active:scale-90 transition-transform" onclick="toggleMobileMenu()">
+                <i data-lucide="menu" class="w-8 h-8"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 md:px-6 py-6 md:py-12 flex-grow w-full">
+        
+        <!-- SECTION: BERANDA -->
+        <div id="beranda" class="tab-content flex flex-col md:flex-row items-center gap-8 md:gap-16 py-8 md:py-16 pb-20">
+            <div class="flex-1 space-y-6 md:space-y-8 text-center md:text-left slide-up">
+                <div class="inline-block border-2 md:border-4 border-black px-3 py-1 text-[10px] md:text-xs font-black tracking-[0.2em] md:tracking-[0.3em] uppercase bg-black text-white">
+                    Official Portal
+                </div>
+                <h1 class="text-5xl md:text-8xl font-black text-black leading-[0.9] uppercase italic tracking-tighter">
+                    BERTEKAD,<br />
+                    TANGGUH, <span class="text-gray-400">JUARA.</span>
+                </h1>
+                <p class="text-lg md:text-xl text-gray-800 font-bold border-l-0 md:border-l-8 border-black md:pl-6 max-w-md mx-auto md:mx-0 leading-tight">
+                    Pusat Pengembangan Atlet Beladiri Politeknik LPP Yogyakarta. Disiplin. Loyalitas. Juara.
+                </p>
+                
+                <!-- Mobile Graphic -->
+                <div class="block md:hidden py-4">
+                    <div class="relative w-40 h-40 mx-auto border-[6px] border-black p-4 flex items-center justify-center grayscale shadow-neobrutalism-white rotate-3">
+                        <i data-lucide="shield" class="w-20 h-20 text-black"></i>
+                    </div>
+                </div>
+
+                <div class="flex flex-col md:flex-row gap-4 pt-2">
+                    <button onclick="switchTab('pendaftaran')" class="w-full md:w-auto px-8 py-4 bg-black text-white font-black text-lg uppercase tracking-tighter shadow-neobrutalism-white active:translate-y-[2px] active:shadow-none transition-all">
+                        Join the Dojo
+                    </button>
+                    <button onclick="switchTab('jadwal')" class="w-full md:w-auto px-8 py-4 border-4 border-black text-black font-black text-lg uppercase tracking-tighter hover:bg-black hover:text-white transition-all active:scale-95">
+                        Lihat Jadwal
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Desktop Graphic -->
+            <div class="flex-1 hidden md:block fade-in">
+                <div class="relative border-[10px] border-black p-4 aspect-square flex items-center justify-center grayscale shadow-[15px_15px_0px_0px_rgba(0,0,0,0.1)] hover:rotate-2 transition-transform duration-500">
+                    <i data-lucide="shield" class="w-60 h-60 text-black" stroke-width="1.5"></i>
+                    <div class="absolute top-0 left-0 bg-black text-white px-3 py-1 font-black text-xs uppercase tracking-widest">
+                        LPP Martial Arts
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION: PROFIL -->
+        <div id="profil" class="tab-content hidden pb-20 fade-in">
+            <h2 class="text-3xl md:text-4xl font-black text-black mb-6 md:mb-8 border-b-4 border-black pb-2 inline-block">
+                PROFIL ORGANISASI
+            </h2>
+            <div class="bg-white p-6 md:p-8 border-2 border-black shadow-neobrutalism md:shadow-neobrutalism-lg mb-12">
+                <p class="text-gray-800 leading-relaxed mb-6 text-lg md:text-xl font-medium">
+                    UKM Beladiri Politeknik LPP Yogyakarta adalah wadah pembentukan karakter bagi mahasiswa melalui kedisiplinan fisik dan mental. Kami melatih ketangguhan yang sejalan dengan etos kerja profesional perkebunan.
+                </p>
+                <div class="grid md:grid-cols-2 gap-6 md:gap-8 mt-8 md:mt-10">
+                    <div class="border border-black p-5 md:p-6">
+                        <h3 class="font-black text-black text-lg md:text-xl mb-3 md:mb-4 uppercase tracking-tighter">Visi</h3>
+                        <p class="text-gray-600 text-sm md:text-base">Mencetak ksatria yang berintegritas, unggul dalam prestasi, dan rendah hati dalam bersikap di lingkungan kampus maupun masyarakat.</p>
+                    </div>
+                    <div class="border border-black p-5 md:p-6 bg-black text-white">
+                        <h3 class="font-black text-white text-lg md:text-xl mb-3 md:mb-4 uppercase tracking-tighter">Misi</h3>
+                        <ul class="space-y-3 text-gray-300 list-none text-sm md:text-base">
+                            <li class="flex items-center"><i data-lucide="circle" class="w-2 h-2 mr-3 fill-white flex-shrink-0"></i> Latihan rutin disiplin tinggi</li>
+                            <li class="flex items-center"><i data-lucide="circle" class="w-2 h-2 mr-3 fill-white flex-shrink-0"></i> Kaderisasi atlet kompetitif</li>
+                            <li class="flex items-center"><i data-lucide="circle" class="w-2 h-2 mr-3 fill-white flex-shrink-0"></i> Persaudaraan tanpa batas</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION: JADWAL -->
+        <div id="jadwal" class="tab-content hidden pb-20 slide-up">
+            <h2 class="text-3xl md:text-4xl font-black text-black mb-6 md:mb-8 border-b-4 border-black pb-2 inline-block uppercase max-w-[80%] leading-tight">
+                Jadwal & Latihan
+            </h2>
+            <div class="grid md:grid-cols-2 gap-6 md:gap-8 mb-12 md:mb-16">
+                
+                <!-- Kartu TC -->
+                <div class="bg-black text-white p-6 md:p-8 shadow-neobrutalism-white md:shadow-neobrutalism-white relative overflow-hidden">
+                    <div class="flex justify-between items-start mb-6 border-b border-gray-700 pb-4">
+                        <div>
+                            <h3 class="text-xl md:text-2xl font-black italic uppercase leading-none">Training Center</h3>
+                            <p class="text-gray-400 font-bold mt-1 text-sm">PENCAK SILAT</p>
+                        </div>
+                    </div>
+                    <div class="space-y-4 md:space-y-6">
+                        <div class="flex items-center">
+                            <i data-lucide="calendar" class="w-6 h-6 mr-4 text-white flex-shrink-0"></i>
+                            <span class="text-base md:text-lg font-bold">Senin Malam Selasa</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i data-lucide="clock" class="w-6 h-6 mr-4 text-white flex-shrink-0"></i>
+                            <span class="text-base md:text-lg font-bold">19.30 WIB - Selesai</span>
+                        </div>
+                        <div class="flex items-center items-start">
+                            <i data-lucide="map-pin" class="w-6 h-6 mr-4 text-white flex-shrink-0 mt-1"></i>
+                            <span class="text-base md:text-lg font-bold">Depan Lobby PT LAN (LPP Agro Nusantara)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kartu Reguler -->
+                <div class="bg-white border-2 border-black p-6 md:p-8 shadow-neobrutalism md:shadow-neobrutalism">
+                    <div class="flex justify-between items-start mb-6 border-b border-black pb-4">
+                        <div>
+                            <h3 class="text-xl md:text-2xl font-black italic uppercase leading-none">Latihan Reguler</h3>
+                            <p class="text-gray-500 font-bold mt-1 text-xs md:text-sm uppercase">Kempo</p>
+                        </div>
+                    </div>
+                    <div class="space-y-4 md:space-y-6 text-black">
+                        <div class="flex items-center">
+                            <i data-lucide="calendar" class="w-6 h-6 mr-4 flex-shrink-0"></i>
+                            <span class="text-base md:text-lg font-bold">Kamis & Sabtu</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i data-lucide="clock" class="w-6 h-6 mr-4 flex-shrink-0"></i>
+                            <span class="text-base md:text-lg font-bold">16.00 WIB - Selesai</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i data-lucide="map-pin" class="w-6 h-6 mr-4 flex-shrink-0"></i>
+                            <span class="text-base md:text-lg font-bold">Lobby Poltek LPP</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-8 md:mt-12">
+                <h3 class="text-2xl md:text-3xl font-black text-black mb-4 md:mb-6 uppercase">Kalender Pertandingan 2026</h3>
+                <div class="border-2 border-black overflow-x-auto shadow-neobrutalism">
+                    <table class="w-full text-left bg-white min-w-[600px]">
+                        <thead class="bg-black text-white uppercase text-xs tracking-widest">
+                            <tr>
+                                <th class="px-4 py-3 md:px-6 md:py-4 font-black">Waktu</th>
+                                <th class="px-4 py-3 md:px-6 md:py-4 font-black">Event / Kejuaraan</th>
+                                <th class="px-4 py-3 md:px-6 md:py-4 font-black">Level</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-black text-sm md:text-base">
+                            <tr class="hover:bg-gray-100 transition-colors">
+                                <td class="px-4 py-3 md:px-6 md:py-4 font-black text-black whitespace-pre-wrap">Januari</td>
+                                <td class="px-4 py-3 md:px-6 md:py-4 text-gray-800 font-medium">Seleksi Persiapan POPDA & PORPROV 2026</td>
+                                <td class="px-4 py-3 md:px-6 md:py-4"><span class="inline-block border border-black px-2 py-1 text-[10px] font-black uppercase tracking-tighter whitespace-nowrap">Seleksi Daerah</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-100 transition-colors">
+                                <td class="px-4 py-3 md:px-6 md:py-4 font-black text-black whitespace-pre-wrap">3-4 April</td>
+                                <td class="px-4 py-3 md:px-6 md:py-4 text-gray-800 font-medium">Indonesia Pencak Silat Paku Bumi Open 14 (GOR UGM)</td>
+                                <td class="px-4 py-3 md:px-6 md:py-4"><span class="inline-block border border-black px-2 py-1 text-[10px] font-black uppercase tracking-tighter whitespace-nowrap">Open Tournament</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-100 transition-colors">
+                                <td class="px-4 py-3 md:px-6 md:py-4 font-black text-black whitespace-pre-wrap">Juli-Agustus</td>
+                                <td class="px-4 py-3 md:px-6 md:py-4 text-gray-800 font-medium">PON Bela Diri 2026</td>
+                                <td class="px-4 py-3 md:px-6 md:py-4"><span class="inline-block border border-black px-2 py-1 text-[10px] font-black uppercase tracking-tighter whitespace-nowrap">Nasional</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-100 transition-colors">
+                                <td class="px-4 py-3 md:px-6 md:py-4 font-black text-black whitespace-pre-wrap">Tentatif</td>
+                                <td class="px-4 py-3 md:px-6 md:py-4 text-gray-800 font-medium">Kejuaraan Antar Kenshi Shorinji Kempo (Perkemi DIY)</td>
+                                <td class="px-4 py-3 md:px-6 md:py-4"><span class="inline-block border border-black px-2 py-1 text-[10px] font-black uppercase tracking-tighter whitespace-nowrap">Regional</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-xs text-gray-500 mt-2 italic md:hidden">* Geser ke samping untuk melihat detail</p>
+            </div>
+        </div>
+
+        <!-- SECTION: PENDAFTARAN -->
+        <div id="pendaftaran" class="tab-content hidden max-w-4xl mx-auto py-4 md:py-8 pb-24 fade-in">
+            <div class="bg-white border-4 border-black p-6 md:p-10 text-center shadow-neobrutalism md:shadow-neobrutalism-lg">
+                <div class="w-16 h-16 md:w-24 md:h-24 border-4 border-black flex items-center justify-center mx-auto mb-6 md:mb-8 bg-black text-white">
+                    <i data-lucide="users" class="w-8 h-8 md:w-12 md:h-12"></i>
+                </div>
+                <h2 class="text-2xl md:text-4xl font-black text-black mb-3 md:mb-4 uppercase italic">Penerimaan Anggota</h2>
+                <p class="text-gray-700 mb-6 md:mb-10 font-medium text-sm md:text-lg max-w-lg mx-auto leading-relaxed">
+                    Jadilah bagian dari tradisi juara. Kami mencari jiwa-jiwa pemberani yang siap ditempa melalui keringat dan disiplin.
+                </p>
+                <a 
+                    href="https://forms.gle/pendaftaran-ukm-beladiri-lpp" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    class="block w-full md:inline-block md:w-auto px-6 py-4 md:px-12 md:py-5 bg-black text-white font-black text-lg md:text-xl uppercase tracking-widest hover:bg-gray-800 transition-all active:scale-95"
+                >
+                    DAFTAR SEKARANG
+                </a>
+            </div>
+
+            <div class="mt-12 md:mt-20 border-t-2 border-black pt-12 md:pt-16">
+                <h3 class="text-2xl md:text-3xl font-black text-black mb-6 md:mb-8 text-center uppercase">Survey Minat</h3>
+                
+                <!-- Success Message (Hidden by default) -->
+                <div id="survey-success" class="hidden bg-black text-white p-6 md:p-10 text-center border-2 border-black animate-in fade-in">
+                    <i data-lucide="check-circle-2" class="w-12 h-12 md:w-16 md:h-16 mx-auto mb-4"></i>
+                    <h4 class="text-xl md:text-2xl font-black uppercase italic">Data Terkirim</h4>
+                    <p class="text-gray-400 mt-2 text-sm">Terima kasih telah berkontribusi.</p>
+                </div>
+
+                <!-- Form -->
+                <form id="survey-form" class="grid md:grid-cols-2 gap-4 md:gap-6 bg-gray-50 p-6 md:p-8 border-2 border-black">
+                    <div class="md:col-span-1">
+                        <label class="block text-[10px] md:text-xs font-black uppercase text-black mb-2 tracking-widest">Nama Lengkap</label>
+                        <input 
+                            type="text" 
+                            name="nama"
+                            required
+                            class="w-full px-4 py-3 border-2 border-black bg-white focus:bg-gray-100 outline-none font-bold text-sm" 
+                            placeholder="NAMA ANDA"
+                        />
+                    </div>
+                    <div class="md:col-span-1">
+                        <label class="block text-[10px] md:text-xs font-black uppercase text-black mb-2 tracking-widest">Program Studi</label>
+                        <div class="relative">
+                            <select 
+                                name="prodi"
+                                required
+                                class="w-full px-4 py-3 border-2 border-black bg-white focus:bg-gray-100 outline-none font-bold text-sm appearance-none uppercase" 
+                            >
+                                <option value="">-- PILIH PRODI --</option>
+                                <option value="D-IV Pengelolaan Perkebunan">D-IV Pengelolaan Perkebunan</option>
+                                <option value="D-IV Teknologi Rekayasa Kimia Industri">D-IV Teknologi Rekayasa Kimia Industri</option>
+                                <option value="D-IV Teknologi Rekayasa Mesin Industri Perkebunan">D-IV Teknologi Rekayasa Mesin Industri Perkebunan</option>
+                                <option value="D-III Budidaya Tanaman Perkebunan">D-III Budidaya Tanaman Perkebunan</option>
+                                <option value="D-III Akuntansi">D-III Akuntansi</option>
+                                <option value="D-II Perawatan Mesin Pengelolaan Hasil Perkebunan">D-II Perawatan Mesin Pengelolaan Hasil Perkebunan</option>
+                            </select>
+                            <div class="absolute right-4 top-1/2 transform -translate-y-1/2 pointer-events-none">
+                                <i data-lucide="chevron-right" class="w-4 h-4 rotate-90"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-[10px] md:text-xs font-black uppercase text-black mb-2 tracking-widest">Cabang yang Diminati</label>
+                        <div class="relative">
+                            <select 
+                                name="minat"
+                                required
+                                class="w-full px-4 py-3 border-2 border-black bg-white focus:bg-gray-100 outline-none font-black appearance-none uppercase text-sm"
+                            >
+                                <option value="">-- PILIH CABANG --</option>
+                                <option value="Silat">PENCAK SILAT</option>
+                                <option value="Kempo">KEMPO</option>
+                                <option value="Taekwondo">TAEKWONDO</option>
+                                <option value="Karate">KARATE</option>
+                                <option value="Lainnya">LAINNYA</option>
+                            </select>
+                            <div class="absolute right-4 top-1/2 transform -translate-y-1/2 pointer-events-none">
+                                <i data-lucide="chevron-right" class="w-4 h-4 rotate-90"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <button 
+                        type="submit"
+                        class="md:col-span-2 bg-black text-white font-black py-4 uppercase tracking-[0.2em] hover:bg-gray-900 transition-colors border-2 border-black mt-2 active:bg-gray-800"
+                    >
+                        Kirim Survey
+                    </button>
+                </form>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white mt-12 md:mt-24 py-12 md:py-20">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-10 md:gap-16 mb-8 md:mb-16 text-center md:text-left">
+            <div class="space-y-4 md:space-y-6">
+                <div class="flex items-center justify-center md:justify-start gap-3">
+                    <div class="w-10 h-10 border-2 border-white flex items-center justify-center">
+                        <i data-lucide="shield" class="w-5 h-5"></i>
+                    </div>
+                    <span class="font-black text-2xl uppercase tracking-tighter italic">LPP BELADIRI</span>
+                </div>
+                <p class="text-gray-400 text-xs md:text-sm font-bold uppercase tracking-widest leading-relaxed">
+                    Politeknik LPP Yogyakarta<br />
+                    Jl. LPP No. 1A, Balapan, Yogyakarta<br />
+                    Indonesia
+                </p>
+            </div>
+            <div class="hidden md:block">
+                <h4 class="font-black text-white text-xs uppercase tracking-[0.4em] mb-8 opacity-50">Quick Links</h4>
+                <ul class="space-y-4 text-sm font-black uppercase tracking-tighter">
+                    <li><button onclick="switchTab('profil')" class="hover:line-through">Organisasi</button></li>
+                    <li><button onclick="switchTab('jadwal')" class="hover:line-through">Jadwal Latihan</button></li>
+                    <li><button onclick="switchTab('pendaftaran')" class="hover:line-through">Registrasi Atlet</button></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-black text-white text-xs uppercase tracking-[0.4em] mb-6 md:mb-8 opacity-50">Social</h4>
+                <div class="space-y-4 text-sm font-black uppercase tracking-tighter">
+                    <a 
+                        href="https://www.instagram.com/ukmbeladiri_plpp?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        class="flex justify-between border-b border-gray-800 pb-2 hover:text-gray-300 transition-colors group"
+                    >
+                        <span>Instagram</span> 
+                        <span class="text-gray-500 group-hover:text-white transition-colors">@UKMBELADIRI_PLPP</span>
+                    </a>
+                    <p class="flex justify-between border-b border-gray-800 pb-2"><span>Email</span> <span class="text-gray-500">BELADIRI@LPP.AC.ID</span></p>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 pt-8 md:pt-12 border-t border-gray-900 flex flex-col md:flex-row justify-between items-center text-[10px] font-black uppercase tracking-[0.5em] text-gray-600 text-center">
+            <span>© 2026 UKM BELADIRI POLITEKNIK LPP</span>
+            <span class="mt-4 md:mt-0 italic">Stronger Together • Respect All</span>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Mobile Menu Logic
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        function toggleMobileMenu() {
+            if (mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.remove('hidden');
+                mobileMenu.classList.add('flex');
+            } else {
+                mobileMenu.classList.add('hidden');
+                mobileMenu.classList.remove('flex');
+            }
+        }
+
+        // Tab Switching Logic
+        function switchTab(tabId) {
+            // Hide all tab contents
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => {
+                content.classList.add('hidden');
+            });
+
+            // Show selected tab
+            document.getElementById(tabId).classList.remove('hidden');
+
+            // Update Navigation Styles
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                if(link.getAttribute('data-target') === tabId) {
+                    link.classList.remove('text-gray-500', 'hover:text-black');
+                    link.classList.add('underline'); // Use 'text-black' or specific active class if needed
+                } else {
+                    link.classList.remove('underline');
+                    link.classList.add('text-gray-500', 'hover:text-black');
+                }
+            });
+
+            // Close mobile menu if it's open
+            if (!mobileMenu.classList.contains('hidden')) {
+                toggleMobileMenu();
+            }
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Form Submission Logic
+        const form = document.getElementById('survey-form');
+        const successMsg = document.getElementById('survey-success');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            // In a real app, you would send data to server here
+            
+            // Show success message
+            form.classList.add('hidden');
+            successMsg.classList.remove('hidden');
+            
+            // Re-render icons for new content if necessary (though simple toggle doesn't usually require it)
+            lucide.createIcons();
+        });
+
+        // Initialize default tab styling
+        switchTab('beranda');
+    </script>
+</body>
+</html>
